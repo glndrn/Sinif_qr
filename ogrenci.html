@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f1ec">
+<meta name="format-detection" content="telephone=no">
+<title>Öğrenci · Sınıf QR</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="ust">
+  <h1><span class="isaret"></span>Öğrenci</h1>
+  <span class="grup-rozet" id="grupRozet" hidden>Grup –</span>
+</header>
+
+<main>
+  <div id="hata" class="bildirim hata" hidden></div>
+  <div id="depoUyari" class="bildirim" hidden>Bu tarayıcı cevapları kaydedemiyor (gizli sekme olabilir). Sayfayı yenilemeden bitirip dosyayı indir.</div>
+  <div id="geriYuklendi" class="bildirim" hidden>Önceki cevapların geri yüklendi.</div>
+
+  <!-- Grup linkten gelmezse -->
+  <section class="panel" id="grupSecPanel" hidden>
+    <h2>Grubunu seç</h2>
+    <p class="soluk kucuk">Normalde grubun tahtadaki QR koddan gelir.</p>
+    <div class="satir" id="grupDugmeleri"></div>
+  </section>
+
+  <div id="icerikAlan" hidden>
+    <section class="panel">
+      <label class="etiket" for="ad">Adın soyadın</label>
+      <input type="text" id="ad" autocomplete="name" autocapitalize="words" enterkeyhint="done" placeholder="Örn. Ayşe Yılmaz">
+    </section>
+
+    <section class="panel vurgulu">
+      <span class="etiket">Konuşma konusu</span>
+      <h2 id="konuBaslik" style="margin-bottom:6px">—</h2>
+      <p id="konuAciklama" class="soluk"></p>
+      <span class="etiket" style="margin-top:14px">Grup görevin</span>
+      <h3 id="gorevBaslik"></h3>
+      <p class="gorev-metin" id="gorevMetin"></p>
+    </section>
+
+    <section class="panel">
+      <h2 id="testBaslik">Test</h2>
+      <form id="testForm" autocomplete="off" onsubmit="return false"></form>
+    </section>
+
+    <section class="panel">
+      <h2>Cevapları gönder</h2>
+      <p class="kucuk soluk">Dosyayı öğretmenine ilet (AirDrop, mesaj, e‑posta vb.). Cevapların bu cihazda da kayıtlı kalır.</p>
+      <div class="satir">
+        <button type="button" class="ana esnek" id="paylasBtn">Paylaş</button>
+        <button type="button" class="esnek" id="indirBtn">JSON indir</button>
+      </div>
+      <div class="satir" style="margin-top:10px">
+        <button type="button" class="esnek" id="kopyalaBtn">Metni kopyala</button>
+        <button type="button" class="esnek" id="temizleBtn">Sıfırla</button>
+      </div>
+      <p class="kucuk mono" id="sonGonderim" style="margin-top:10px"></p>
+    </section>
+  </div>
+</main>
+
+<div class="durum-cubugu" id="durumCubugu" hidden>
+  <div style="flex:1">
+    <span id="ilerlemeMetin">0 / 0 cevaplandı</span>
+    <div class="ilerleme"><div id="ilerlemeCubuk"></div></div>
+  </div>
+  <span id="kayitDurum">Kaydedildi</span>
+</div>
+
+<script src="js/ortak.js"></script>
+<script src="js/ogrenci.js"></script>
+</body>
+</html>

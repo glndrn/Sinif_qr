@@ -1,0 +1,70 @@
+{
+  "baslik": "Sınıf Etkinliği",
+  "konular": [
+    {
+      "id": "ulasim",
+      "baslik": "Şehirde ulaşım",
+      "aciklama": "Okula nasıl geliyorsunuz? Şehrinizde ulaşım nasıl daha iyi olabilir?",
+      "gorevler": [
+        { "baslik": "Sorun listesi", "metin": "Grupça şehirde ulaşımla ilgili üç sorun belirleyin. Her biri için bir örnek verin." },
+        { "baslik": "Çözüm önerisi", "metin": "Bir ulaşım sorununu seçin ve uygulanabilir bir çözüm önerin. Maliyetini ve süresini tartışın." },
+        { "baslik": "Karşılaştırma", "metin": "Otobüs, bisiklet ve yürümeyi karşılaştırın. Her biri için bir artı, bir eksi söyleyin." },
+        { "baslik": "Gelecek", "metin": "On yıl sonra şehrinizde ulaşım nasıl olacak? Grupça bir tahmin yapıp gerekçelendirin." }
+      ]
+    },
+    {
+      "id": "teknoloji",
+      "baslik": "Teknoloji ve okul",
+      "aciklama": "Telefonlar ve yapay zekâ derslerde nasıl kullanılmalı?",
+      "gorevler": [
+        { "baslik": "Kurallar", "metin": "Sınıfta telefon kullanımı için üç kural yazın ve her birini gerekçelendirin." },
+        { "baslik": "Fayda ve risk", "metin": "Ödevlerde yapay zekâ kullanmanın iki faydasını ve iki riskini konuşun." },
+        { "baslik": "Tasarım", "metin": "Okulunuz için bir uygulama tasarlayın. Ne işe yarar, kimler kullanır?" }
+      ]
+    },
+    {
+      "id": "cevre",
+      "baslik": "Çevre ve atık",
+      "aciklama": "Okulumuzda atığı nasıl azaltabiliriz?",
+      "gorevler": [
+        { "baslik": "Gözlem", "metin": "Bir günde okulda en çok hangi atıkların oluştuğunu tahmin edin ve sıralayın." },
+        { "baslik": "Kampanya", "metin": "Atık azaltmak için bir haftalık kampanya planlayın. Sloganınızı belirleyin." },
+        { "baslik": "Ev", "metin": "Evde uygulanabilecek üç alışkanlık önerin. Hangisi en kolay, neden?" }
+      ]
+    }
+  ],
+  "test": {
+    "baslik": "Kısa test",
+    "sorular": [
+      {
+        "id": "s1",
+        "tur": "secmeli",
+        "metin": "Toplu taşımanın en önemli faydası aşağıdakilerden hangisidir?",
+        "secenekler": { "A": "Trafiği azaltması", "B": "Daha pahalı olması", "C": "Her zaman daha hızlı olması", "D": "Yalnızca gece çalışması" }
+      },
+      {
+        "id": "s2",
+        "tur": "secmeli",
+        "metin": "Aşağıdakilerden hangisi geri dönüştürülebilir bir atıktır?",
+        "secenekler": { "A": "Yemek artığı", "B": "Cam şişe", "C": "Kullanılmış peçete", "D": "Sakız" }
+      },
+      {
+        "id": "s3",
+        "tur": "secmeli",
+        "metin": "Grup çalışmasında en verimli tutum hangisidir?",
+        "secenekler": { "A": "Sadece bir kişinin konuşması", "B": "Herkesin sırayla fikrini söylemesi", "C": "Kimsenin not almaması", "D": "Konudan uzaklaşmak" }
+      },
+      {
+        "id": "s4",
+        "tur": "secmeli",
+        "metin": "Bir kaynağın güvenilirliğini anlamak için ilk ne yapılmalıdır?",
+        "secenekler": { "A": "Başlığa bakmak yeterlidir", "B": "Yazarını ve tarihini kontrol etmek", "C": "Paylaşım sayısına bakmak", "D": "Hiçbir şey" }
+      },
+      {
+        "id": "s5",
+        "tur": "kisa",
+        "metin": "Bugünkü konuşmada grubunuzun en önemli fikrini tek cümleyle yazın."
+      }
+    ]
+  }
+}

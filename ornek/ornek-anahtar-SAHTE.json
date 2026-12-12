@@ -1,0 +1,16 @@
+{
+  "_aciklama": "SAHTE ÖRNEK ANAHTAR. Gerçek cevapları içermez, yalnızca dosya biçimini gösterir. Gerçek anahtarı bu repoya ve siteye koymayın; kendi cihazınızda tutun.",
+  "tur": "cevap-anahtari",
+  "anahtar": {
+    "s1": "C",
+    "s2": "D",
+    "s3": "A",
+    "s4": "C"
+  },
+  "puanlar": {
+    "s1": 1,
+    "s2": 1,
+    "s3": 1,
+    "s4": 1
+  }
+}

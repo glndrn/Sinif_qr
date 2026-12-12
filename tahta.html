@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f1ec">
+<title>Tahta · Sınıf QR</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="ust">
+  <h1><span class="isaret"></span>Tahta</h1>
+  <div class="satir">
+    <span class="mono kucuk">OTURUM <b id="oturumKod">----</b></span>
+    <button id="sunumBtn" type="button">Ayarları gizle</button>
+    <a class="geri" href="index.html">← Menü</a>
+  </div>
+</header>
+
+<main class="genis">
+  <div id="hata" class="bildirim hata" hidden></div>
+
+  <section class="panel ayarlar" aria-label="Ayarlar">
+    <div class="ayar-izgara">
+      <div>
+        <span class="etiket">Konu</span>
+        <select id="konuSec" aria-label="Konu"></select>
+      </div>
+      <div>
+        <span class="etiket">Grup sayısı</span>
+        <div class="sayici">
+          <button type="button" id="grupEksi" aria-label="Grup azalt">−</button>
+          <output id="grupDeger">4</output>
+          <button type="button" id="grupArti" aria-label="Grup artır">+</button>
+        </div>
+      </div>
+      <div>
+        <span class="etiket">Süre (dakika)</span>
+        <div class="sayici">
+          <button type="button" id="sureEksi" aria-label="Süre azalt">−</button>
+          <output id="sureDeger">5</output>
+          <button type="button" id="sureArti" aria-label="Süre artır">+</button>
+        </div>
+      </div>
+      <div>
+        <span class="etiket">Oturum</span>
+        <button type="button" id="yeniOturum" class="tam">Yeni oturum</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tahta-ust">
+    <div class="konu-kutu">
+      <span class="etiket">Konuşma konusu</span>
+      <div class="konu-baslik" id="konuBaslik">—</div>
+      <div class="konu-aciklama" id="konuAciklama"></div>
+    </div>
+    <div class="sayac" id="sayac">
+      <div class="zaman" id="zaman">05:00</div>
+      <div class="durum" id="sayacDurum">Hazır</div>
+      <div class="satir" style="margin-top:10px">
+        <button type="button" id="baslatBtn" class="ana">Başlat</button>
+        <button type="button" id="sifirlaBtn">Sıfırla</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="qr-izgara" id="qrIzgara" aria-label="Grup QR kodları"></section>
+</main>
+
+<script src="vendor/qrcode.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/tahta.js"></script>
+</body>
+</html>

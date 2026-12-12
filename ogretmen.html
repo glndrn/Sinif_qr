@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f1ec">
+<meta name="robots" content="noindex">
+<title>Öğretmen · Sınıf QR</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="ust">
+  <h1><span class="isaret"></span>Öğretmen</h1>
+  <a class="geri" href="index.html">← Menü</a>
+</header>
+
+<main>
+  <p class="kucuk soluk">Dosyalar yalnızca bu cihazda okunur; hiçbir yere yüklenmez. Cevap anahtarını siteye veya repoya koyma.</p>
+
+  <section class="panel">
+    <h2>1 · Cevap dosyaları</h2>
+    <label class="dosya-sec">
+      <input type="file" id="cevapDosya" multiple aria-label="Cevap JSON dosyalarını seç">
+      <span class="btn ana">Cevap JSON'larını seç</span>
+    </label>
+    <ul class="liste" id="cevapListe"></ul>
+  </section>
+
+  <section class="panel">
+    <h2>2 · Cevap anahtarı</h2>
+    <label class="dosya-sec">
+      <input type="file" id="anahtarDosya" aria-label="Cevap anahtarı JSON dosyasını seç">
+      <span class="btn">Anahtar JSON'unu seç</span>
+    </label>
+    <p class="kucuk mono" id="anahtarDurum" style="margin-top:10px">ANAHTAR YÜKLENMEDİ</p>
+    <p class="kucuk soluk">Biçim için <a href="ornek/ornek-anahtar-SAHTE.json" download>sahte örnek anahtarı</a> indir. Gerçek cevapları içermez.</p>
+  </section>
+
+  <div id="mesaj" class="bildirim" hidden></div>
+
+  <section class="panel" id="sonucPanel" hidden>
+    <h2>3 · Grup özeti</h2>
+    <div class="tablo-kap"><table id="grupTablo"></table></div>
+
+    <h2 style="margin-top:20px">Öğrenciler</h2>
+    <div class="tablo-kap"><table id="ogrenciTablo"></table></div>
+
+    <div class="satir" style="margin-top:16px">
+      <button type="button" class="ana esnek" id="csvBtn">Öğrenci CSV indir</button>
+      <button type="button" class="esnek" id="grupCsvBtn">Grup CSV indir</button>
+    </div>
+    <div class="satir" style="margin-top:10px">
+      <button type="button" class="esnek" id="temizleBtn">Listeyi temizle</button>
+    </div>
+  </section>
+</main>
+
+<script src="js/ortak.js"></script>
+<script src="js/ogretmen.js"></script>
+</body>
+</html>

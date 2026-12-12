@@ -1,0 +1,5 @@
+# Gerçek cevap anahtarı repoya girmesin.
+*anahtar*.json
+*answer*key*.json
+!ornek/ornek-anahtar-SAHTE.json
+.DS_Store
