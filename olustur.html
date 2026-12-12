@@ -56,6 +56,9 @@
     <label class="alan"><span class="etiket">Otomatik gönderim adresi (isteğe bağlı)</span>
       <input type="url" id="gonder" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false"></label>
     <p class="yardim">Doluysa öğrenci "Sınavı bitir" dediğinde cevaplar bu Google Apps Script adresine kendiliğinden gönderilir; değerlendirme sayfasında "Çevrimiçi cevaplar" ile çekersin. Boşsa öğrenci dosyayı indirip sana verir. Kurulum: README → Otomatik gönderim.</p>
+    <label class="alan"><span class="etiket">Yeniden başlatma kodu (isteğe bağlı, 4–8 rakam)</span>
+      <input type="text" id="yenidenKod" inputmode="numeric" pattern="\d{4,8}" maxlength="8" placeholder="örn. 482915" autocomplete="off" spellcheck="false"></label>
+    <p class="yardim">Doluysa sınavı bitiren öğrencinin ekranında "Yeniden başlat (öğretmen)" düğmesi çıkar; bu kodu sen girersen o telefonda sınav baştan başlar. Kod öğrenci dosyasına yazılmaz, yalnızca özeti yazılır. Değerlendirmede her öğrencinin son denemesi sayılır.</p>
     <details>
       <summary class="mono kucuk">Puanlama rubrikleri (yazma ve konuşma)</summary>
       <p class="yardim" style="margin-top:8px">Her satıra bir ölçüt: <code>Akıcılık : 4</code>. Değerlendirirken her ölçüte 0–max puan verirsin; soru puanına orantılanır.</p>

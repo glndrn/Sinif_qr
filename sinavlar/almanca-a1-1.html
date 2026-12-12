@@ -35,6 +35,7 @@
       jsYok: 'Bu sınav için JavaScript gerekli.',
       gonderiliyor: 'Cevapların öğretmenine gönderiliyor…', gonderildi: 'Cevapların öğretmenine gönderildi.',
       gonderilemedi: 'Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene ya da dosyayı indirip öğretmenine ver.',
+      yenidenBtn: 'Yeniden başlat (öğretmen)', yenidenKod: 'Öğretmen kodu:', yenidenYanlis: 'Kod yanlış.', yenidenOnay: 'Bu cihazdaki cevaplar silinecek ve sınav baştan başlayacak. Emin misin?',
       tekrarDene: 'Tekrar gönder', yedekNotu: 'Cevapların bu cihazda da saklanıyor. Öğretmenin isterse dosyayı indirip verebilirsin.'
     },
     en: {
@@ -59,6 +60,7 @@
       jsYok: 'This exam needs JavaScript.',
       gonderiliyor: 'Sending your answers to your teacher…', gonderildi: 'Your answers were sent to your teacher.',
       gonderilemedi: 'Could not send. Check your internet connection and try again, or download the file and give it to your teacher.',
+      yenidenBtn: 'Restart (teacher)', yenidenKod: 'Teacher code:', yenidenYanlis: 'Wrong code.', yenidenOnay: 'The answers on this device will be deleted and the exam will start over. Are you sure?',
       tekrarDene: 'Send again', yedekNotu: 'Your answers are also saved on this device. If your teacher asks, download the file.'
     },
     de: {
@@ -83,6 +85,7 @@
       jsYok: 'Für diese Prüfung wird JavaScript benötigt.',
       gonderiliyor: 'Deine Antworten werden gesendet …', gonderildi: 'Deine Antworten wurden an deine Lehrkraft gesendet.',
       gonderilemedi: 'Senden nicht möglich. Prüfe die Internetverbindung und versuch es noch einmal oder lade die Datei herunter.',
+      yenidenBtn: 'Neu starten (Lehrkraft)', yenidenKod: 'Lehrercode:', yenidenYanlis: 'Falscher Code.', yenidenOnay: 'Die Antworten auf diesem Gerät werden gelöscht und die Prüfung beginnt von vorn. Sicher?',
       tekrarDene: 'Erneut senden', yedekNotu: 'Deine Antworten sind auch auf diesem Gerät gespeichert. Auf Wunsch kannst du die Datei herunterladen.'
     }
   };
@@ -199,7 +202,9 @@
   var depoUyari = '';
   var aktifKonusma = null; // { durdur: fn -> Promise }
 
+  var sifirlandi = false;
   function kaydet() {
+    if (sifirlandi) return;
     if (!depoVar) { depoUyari = L.kaydedilemedi; cizAlt(); return; }
     try {
       localStorage.setItem(ANAHTAR, JSON.stringify(durum));
@@ -626,6 +631,22 @@
     }
   }
 
+  // Öğretmen kodu (yalnızca özeti dosyada) doğruysa bu cihazdaki durumu silip sınavı baştan açar.
+  function kodOzeti(metin) {
+    var x = 0x811c9dc5;
+    for (var i = 0; i < metin.length; i++) { x ^= metin.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
+    return ('0000000' + x.toString(16)).slice(-8);
+  }
+  function yenidenBaslat() {
+    var kod = window.prompt(L.yenidenKod, '');
+    if (kod === null) return;
+    if (kodOzeti('yeniden|' + SINAV.id + '|' + String(kod).trim()) !== SINAV.yeniden) { window.alert(L.yenidenYanlis); return; }
+    if (!window.confirm(L.yenidenOnay)) return;
+    sifirlandi = true;
+    try { localStorage.removeItem(ANAHTAR); } catch (e) { /* depo yok */ }
+    location.reload();
+  }
+
   function bittiCiz() {
     kilitli = true;
     alt.hidden = true;
@@ -648,7 +669,8 @@
         navigator.share ? h('button', { type: 'button', text: L.paylas, onclick: paylas }) : null,
         h('button', { type: 'button', text: L.kopyala, onclick: function () { kopyala(not); } })
       ]),
-      not
+      not,
+      SINAV.yeniden ? h('button', { type: 'button', class: 'kucuk', text: L.yenidenBtn, onclick: yenidenBaslat }) : null
     ]));
     sorular.forEach(function (q, i) { main.appendChild(soruCiz(q, i + 1)); });
     ilerlemeCubuk.style.width = '100%';
@@ -696,7 +718,7 @@
   if (durum.bitis) bittiCiz();
   else if (durum.baslangic) sinavCiz();
   else girisCiz();
-})({"tur":"sinav-ogrenci","surum":1,"id":"de-a1-1-k7m2q","rev":"09ef1343","baslik":"Deutsch A1 · Prüfung 1","aciklama":"Almanca A1 sınavı. Süre 40 dakika.\n1) Wortschatz & Grammatik  2) Lesen  3) Schreiben  4) Sprechen\nKonuşma sorusunda mikrofon izni ver ve sessiz bir yerde konuş. Bitirince \"Sınavı bitir\"e bas; cevapların öğretmenine otomatik gider.","dil":"de","arayuz":"tr","sure":40,"karistirSoru":false,"karistirSecenek":true,"gonder":"https://script.google.com/macros/s/AKfycby9QDM0gp-keRr4dGMocISwPSKTTs7pSMbuYlQZbMz83evxXTWyWDkQZmXT7L5tobZE/exec","alanlar":{"no":true,"sinif":true},"sorular":[{"id":"w1","tur":"secmeli","metin":"Guten Tag! Wie ___ Sie?","puan":2,"secenekler":["heißen","heiße","heißt","heiß"]},{"id":"w2","tur":"secmeli","metin":"Ich ___ 14 Jahre alt.","puan":2,"secenekler":["bin","ist","bist","sind"]},{"id":"w3","tur":"secmeli","metin":"Woher kommst du? – Ich komme ___ der Türkei.","puan":2,"secenekler":["aus","in","nach","zu"]},{"id":"w4","tur":"secmeli","metin":"Hast du ein Haustier? – Ja, ich habe ___ Katze.","puan":2,"secenekler":["eine","ein","einen","einer"]},{"id":"w5","tur":"secmeli","metin":"Wir ___ am Wochenende Fußball.","puan":2,"secenekler":["spielen","spielt","spielst","spiele"]},{"id":"w6","tur":"secmeli","metin":"Was ist das? – Das ist ___ Tisch.","puan":2,"secenekler":["ein","eine","einen","einem"]},{"id":"l1","tur":"dogruyanlis","metin":"Lies den Text. / Metni oku.\n\n„Hallo! Ich heiße Lena und ich bin 14 Jahre alt. Ich wohne mit meiner Familie in Hamburg. Ich habe einen Bruder. Er heißt Tim und ist 10 Jahre alt. Mein Hobby ist Schwimmen. Am Samstag gehe ich mit meiner Freundin Mia ins Kino.“\n\nLena wohnt in Berlin.","puan":1},{"id":"l2","tur":"dogruyanlis","metin":"(Text: Lena) Lena hat einen Bruder.","puan":1},{"id":"l3","tur":"dogruyanlis","metin":"(Text: Lena) Tim ist 14 Jahre alt.","puan":1},{"id":"l4","tur":"dogruyanlis","metin":"(Text: Lena) Lenas Hobby ist Schwimmen.","puan":1},{"id":"l5","tur":"dogruyanlis","metin":"(Text: Lena) Am Sonntag geht Lena ins Kino.","puan":1},{"id":"g1","tur":"bosluk","metin":"Ergänze die Verben. / Fiilleri çekimleyerek yaz.","puan":6,"parcalar":["Ich ",null," (wohnen) in Izmir.\nDu ",null," (lernen) Deutsch.\nMein Vater ",null," (trinken) gern Tee.\nWir ",null," (kommen) aus der Türkei.\nIhr ",null," (spielen) Gitarre.\nSie ",null," (heißen) Anna."]},{"id":"e1","tur":"eslestirme","metin":"Die Familie. Ordne zu. / Eşleştir.","puan":5,"sol":["die Mutter","der Vater","die Schwester","der Bruder","die Großmutter"],"sag":["baba","büyükanne","anne","erkek kardeş","kız kardeş","amca","teyze"]},{"id":"e2","tur":"eslestirme","metin":"Die Wochentage. Ordne zu. / Eşleştir.","puan":4,"sol":["Montag","Mittwoch","Freitag","Sonntag"],"sag":["Salı","Cuma","Çarşamba","Pazartesi","Pazar","Cumartesi"]},{"id":"k1","tur":"kisa","metin":"Schreib die Zahl als Wort: 12","puan":1},{"id":"k2","tur":"kisa","metin":"Was ist das Gegenteil von „groß“?","puan":1},{"id":"k3","tur":"kisa","metin":"Wie heißt der Plural von „das Buch“? (mit Artikel)","puan":2},{"id":"s1","tur":"uzun","metin":"Schreiben: Du hast einen neuen Brieffreund in Deutschland. Schreib ihm eine kurze E-Mail.\nName · Alter · Wohnort · Familie · Hobbys\n(30–50 Wörter)","puan":10,"minKelime":30,"maxKelime":50},{"id":"p1","tur":"konusma","metin":"Sprechen: Stell dich vor.\nName · Alter · Land · Wohnort · Sprachen · Hobby","puan":10,"hazirlik":30,"konusmaSure":60,"kayit":true,"hak":2}]});
+})({"tur":"sinav-ogrenci","surum":1,"id":"de-a1-1-k7m2q","rev":"09ef1343","baslik":"Deutsch A1 · Prüfung 1","aciklama":"Almanca A1 sınavı. Süre 40 dakika.\n1) Wortschatz & Grammatik  2) Lesen  3) Schreiben  4) Sprechen\nKonuşma sorusunda mikrofon izni ver ve sessiz bir yerde konuş. Bitirince \"Sınavı bitir\"e bas; cevapların öğretmenine otomatik gider.","dil":"de","arayuz":"tr","sure":40,"karistirSoru":false,"karistirSecenek":true,"gonder":"https://script.google.com/macros/s/AKfycby9QDM0gp-keRr4dGMocISwPSKTTs7pSMbuYlQZbMz83evxXTWyWDkQZmXT7L5tobZE/exec","yeniden":"9ae963ba","alanlar":{"no":true,"sinif":true},"sorular":[{"id":"w1","tur":"secmeli","metin":"Guten Tag! Wie ___ Sie?","puan":2,"secenekler":["heißen","heiße","heißt","heiß"]},{"id":"w2","tur":"secmeli","metin":"Ich ___ 14 Jahre alt.","puan":2,"secenekler":["bin","ist","bist","sind"]},{"id":"w3","tur":"secmeli","metin":"Woher kommst du? – Ich komme ___ der Türkei.","puan":2,"secenekler":["aus","in","nach","zu"]},{"id":"w4","tur":"secmeli","metin":"Hast du ein Haustier? – Ja, ich habe ___ Katze.","puan":2,"secenekler":["eine","ein","einen","einer"]},{"id":"w5","tur":"secmeli","metin":"Wir ___ am Wochenende Fußball.","puan":2,"secenekler":["spielen","spielt","spielst","spiele"]},{"id":"w6","tur":"secmeli","metin":"Was ist das? – Das ist ___ Tisch.","puan":2,"secenekler":["ein","eine","einen","einem"]},{"id":"l1","tur":"dogruyanlis","metin":"Lies den Text. / Metni oku.\n\n„Hallo! Ich heiße Lena und ich bin 14 Jahre alt. Ich wohne mit meiner Familie in Hamburg. Ich habe einen Bruder. Er heißt Tim und ist 10 Jahre alt. Mein Hobby ist Schwimmen. Am Samstag gehe ich mit meiner Freundin Mia ins Kino.“\n\nLena wohnt in Berlin.","puan":1},{"id":"l2","tur":"dogruyanlis","metin":"(Text: Lena) Lena hat einen Bruder.","puan":1},{"id":"l3","tur":"dogruyanlis","metin":"(Text: Lena) Tim ist 14 Jahre alt.","puan":1},{"id":"l4","tur":"dogruyanlis","metin":"(Text: Lena) Lenas Hobby ist Schwimmen.","puan":1},{"id":"l5","tur":"dogruyanlis","metin":"(Text: Lena) Am Sonntag geht Lena ins Kino.","puan":1},{"id":"g1","tur":"bosluk","metin":"Ergänze die Verben. / Fiilleri çekimleyerek yaz.","puan":6,"parcalar":["Ich ",null," (wohnen) in Izmir.\nDu ",null," (lernen) Deutsch.\nMein Vater ",null," (trinken) gern Tee.\nWir ",null," (kommen) aus der Türkei.\nIhr ",null," (spielen) Gitarre.\nSie ",null," (heißen) Anna."]},{"id":"e1","tur":"eslestirme","metin":"Die Familie. Ordne zu. / Eşleştir.","puan":5,"sol":["die Mutter","der Vater","die Schwester","der Bruder","die Großmutter"],"sag":["teyze","amca","erkek kardeş","kız kardeş","baba","büyükanne","anne"]},{"id":"e2","tur":"eslestirme","metin":"Die Wochentage. Ordne zu. / Eşleştir.","puan":4,"sol":["Montag","Mittwoch","Freitag","Sonntag"],"sag":["Salı","Cumartesi","Pazartesi","Pazar","Cuma","Çarşamba"]},{"id":"k1","tur":"kisa","metin":"Schreib die Zahl als Wort: 12","puan":1},{"id":"k2","tur":"kisa","metin":"Was ist das Gegenteil von „groß“?","puan":1},{"id":"k3","tur":"kisa","metin":"Wie heißt der Plural von „das Buch“? (mit Artikel)","puan":2},{"id":"s1","tur":"uzun","metin":"Schreiben: Du hast einen neuen Brieffreund in Deutschland. Schreib ihm eine kurze E-Mail.\nName · Alter · Wohnort · Familie · Hobbys\n(30–50 Wörter)","puan":10,"minKelime":30,"maxKelime":50},{"id":"p1","tur":"konusma","metin":"Sprechen: Stell dich vor.\nName · Alter · Land · Wohnort · Sprachen · Hobby","puan":10,"hazirlik":30,"konusmaSure":60,"kayit":true,"hak":2}]});
 </script>
 </body>
 </html>

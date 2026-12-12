@@ -20,6 +20,7 @@
       tur: 'sinav-tanimi', surum: 1, id: S.id('s'),
       baslik: '', aciklama: '', dil: 'de', arayuz: 'tr', sure: 40,
       gonder: SQ.depo.oku('sinavlab:gonder:v1') || '',
+      yenidenKod: SQ.depo.oku('sinavlab:yeniden:v1') || '',
       karistirSoru: false, karistirSecenek: true, buyukKucuk: false, esnekYazim: false,
       alanlar: { no: true, sinif: true },
       rubrik: JSON.parse(JSON.stringify(S.VARSAYILAN_RUBRIK)),
@@ -96,7 +97,7 @@
   }
 
   // ---------- ayarlar ----------
-  var ALANLAR = ['baslik', 'aciklama', 'dil', 'arayuz', 'gonder'];
+  var ALANLAR = ['baslik', 'aciklama', 'dil', 'arayuz', 'gonder', 'yenidenKod'];
   var ONAYLAR = ['karistirSoru', 'karistirSecenek', 'buyukKucuk', 'esnekYazim'];
 
   function ayarlariDoldur() {
@@ -121,6 +122,11 @@
       var v = $('gonder').value.trim();
       if (v && !/^https:\/\/script\.google(usercontent)?\.com\/\S+$/.test(v)) mesaj('Gönderim adresi bir Google Apps Script web uygulaması adresi gibi görünmüyor (https://script.google.com/macros/s/…/exec).', true);
       if (v) SQ.depo.yaz('sinavlab:gonder:v1', v); // yeni sınavlar için hatırla
+    });
+    $('yenidenKod').addEventListener('change', function () {
+      var v = $('yenidenKod').value.trim();
+      if (v && !S.kodGecerli(v)) { mesaj('Yeniden başlatma kodu 4–8 rakam olmalı; bu haliyle kullanılmayacak.', true); return; }
+      if (v) SQ.depo.yaz('sinavlab:yeniden:v1', v);
     });
     $('sure').addEventListener('input', function () { sinav.sure = Math.max(0, parseInt($('sure').value, 10) || 0); degisti(); });
     ONAYLAR.forEach(function (k) { $(k).addEventListener('change', function () { sinav[k] = $(k).checked; degisti(); }); });

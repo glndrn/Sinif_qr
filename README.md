@@ -41,6 +41,8 @@ Elle verilen puanlar tarayıcıda sınav kimliğiyle saklanır; başka cihaza "D
 4. Oluşturucuda sınavın **Otomatik gönderim adresi** alanına bu adresi yaz, öğrenci HTML'ini indirip `sinavlar/` klasörüne koy, QR'ı paylaş.
 5. **Değerlendir** sayfasında anahtar JSON'u yükle, "Çevrimiçi cevaplar" bölümüne adresi ve öğretmen anahtarını gir, **Cevapları getir** (istersen 30 sn'de bir otomatik yenilenir).
 
+**Tekrar deneme:** Oluşturucuda "Yeniden başlatma kodu" (4–8 rakam) verirsen, sınavı bitiren öğrencinin ekranında "Yeniden başlat (öğretmen)" düğmesi çıkar; kodu sen girince o cihazda sınav baştan başlar. Öğrenci dosyasında kodun kendisi değil özeti durur. Değerlendirmede her öğrencinin (ad + numara) en son denemesi sayılır.
+
 Ses kayıtları Drive'da "Sinif_qr ses kayitlari" klasörüne kaydedilir. `Kod.gs`'i değiştirirsen **Dağıtımları yönet → Düzenle → Yeni sürüm** ile yeniden yayınla; adres aynı kalır.
 
 ## Yayınlama

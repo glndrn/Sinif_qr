@@ -28,6 +28,7 @@ window.SinavMotor = function (SINAV) {
       jsYok: 'Bu sınav için JavaScript gerekli.',
       gonderiliyor: 'Cevapların öğretmenine gönderiliyor…', gonderildi: 'Cevapların öğretmenine gönderildi.',
       gonderilemedi: 'Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene ya da dosyayı indirip öğretmenine ver.',
+      yenidenBtn: 'Yeniden başlat (öğretmen)', yenidenKod: 'Öğretmen kodu:', yenidenYanlis: 'Kod yanlış.', yenidenOnay: 'Bu cihazdaki cevaplar silinecek ve sınav baştan başlayacak. Emin misin?',
       tekrarDene: 'Tekrar gönder', yedekNotu: 'Cevapların bu cihazda da saklanıyor. Öğretmenin isterse dosyayı indirip verebilirsin.'
     },
     en: {
@@ -52,6 +53,7 @@ window.SinavMotor = function (SINAV) {
       jsYok: 'This exam needs JavaScript.',
       gonderiliyor: 'Sending your answers to your teacher…', gonderildi: 'Your answers were sent to your teacher.',
       gonderilemedi: 'Could not send. Check your internet connection and try again, or download the file and give it to your teacher.',
+      yenidenBtn: 'Restart (teacher)', yenidenKod: 'Teacher code:', yenidenYanlis: 'Wrong code.', yenidenOnay: 'The answers on this device will be deleted and the exam will start over. Are you sure?',
       tekrarDene: 'Send again', yedekNotu: 'Your answers are also saved on this device. If your teacher asks, download the file.'
     },
     de: {
@@ -76,6 +78,7 @@ window.SinavMotor = function (SINAV) {
       jsYok: 'Für diese Prüfung wird JavaScript benötigt.',
       gonderiliyor: 'Deine Antworten werden gesendet …', gonderildi: 'Deine Antworten wurden an deine Lehrkraft gesendet.',
       gonderilemedi: 'Senden nicht möglich. Prüfe die Internetverbindung und versuch es noch einmal oder lade die Datei herunter.',
+      yenidenBtn: 'Neu starten (Lehrkraft)', yenidenKod: 'Lehrercode:', yenidenYanlis: 'Falscher Code.', yenidenOnay: 'Die Antworten auf diesem Gerät werden gelöscht und die Prüfung beginnt von vorn. Sicher?',
       tekrarDene: 'Erneut senden', yedekNotu: 'Deine Antworten sind auch auf diesem Gerät gespeichert. Auf Wunsch kannst du die Datei herunterladen.'
     }
   };
@@ -192,7 +195,9 @@ window.SinavMotor = function (SINAV) {
   var depoUyari = '';
   var aktifKonusma = null; // { durdur: fn -> Promise }
 
+  var sifirlandi = false;
   function kaydet() {
+    if (sifirlandi) return;
     if (!depoVar) { depoUyari = L.kaydedilemedi; cizAlt(); return; }
     try {
       localStorage.setItem(ANAHTAR, JSON.stringify(durum));
@@ -619,6 +624,22 @@ window.SinavMotor = function (SINAV) {
     }
   }
 
+  // Öğretmen kodu (yalnızca özeti dosyada) doğruysa bu cihazdaki durumu silip sınavı baştan açar.
+  function kodOzeti(metin) {
+    var x = 0x811c9dc5;
+    for (var i = 0; i < metin.length; i++) { x ^= metin.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
+    return ('0000000' + x.toString(16)).slice(-8);
+  }
+  function yenidenBaslat() {
+    var kod = window.prompt(L.yenidenKod, '');
+    if (kod === null) return;
+    if (kodOzeti('yeniden|' + SINAV.id + '|' + String(kod).trim()) !== SINAV.yeniden) { window.alert(L.yenidenYanlis); return; }
+    if (!window.confirm(L.yenidenOnay)) return;
+    sifirlandi = true;
+    try { localStorage.removeItem(ANAHTAR); } catch (e) { /* depo yok */ }
+    location.reload();
+  }
+
   function bittiCiz() {
     kilitli = true;
     alt.hidden = true;
@@ -641,7 +662,8 @@ window.SinavMotor = function (SINAV) {
         navigator.share ? h('button', { type: 'button', text: L.paylas, onclick: paylas }) : null,
         h('button', { type: 'button', text: L.kopyala, onclick: function () { kopyala(not); } })
       ]),
-      not
+      not,
+      SINAV.yeniden ? h('button', { type: 'button', class: 'kucuk', text: L.yenidenBtn, onclick: yenidenBaslat }) : null
     ]));
     sorular.forEach(function (q, i) { main.appendChild(soruCiz(q, i + 1)); });
     ilerlemeCubuk.style.width = '100%';

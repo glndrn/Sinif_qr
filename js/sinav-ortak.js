@@ -157,6 +157,8 @@
     return ('0000000' + h.toString(16)).slice(-8);
   };
 
+  S.kodGecerli = function (kod) { return /^\d{4,8}$/.test(String(kod == null ? '' : kod).trim()); };
+
   S.surumOzeti = function (sinav) {
     return S.ozet(JSON.stringify((sinav.sorular || []).map(function (q) { return [q.id, q.tur, Number(q.puan) || 0]; })));
   };
@@ -187,6 +189,8 @@
       karistirSoru: !!s.karistirSoru,
       karistirSecenek: !!s.karistirSecenek,
       gonder: /^https:\/\/\S+$/.test(String(s.gonder || '').trim()) ? String(s.gonder).trim() : '',
+      // Öğretmen kodu öğrenciye gitmez; yalnızca özeti gider (bitirme ekranındaki "Yeniden başlat" için).
+      yeniden: S.kodGecerli(s.yenidenKod) ? S.ozet('yeniden|' + s.id + '|' + String(s.yenidenKod).trim()) : '',
       alanlar: { no: !!(s.alanlar && s.alanlar.no), sinif: !!(s.alanlar && s.alanlar.sinif) },
       sorular: (s.sorular || []).map(function (q) {
         var o = { id: q.id, tur: q.tur, metin: q.metin || '', puan: Number(q.puan) || 0 };
