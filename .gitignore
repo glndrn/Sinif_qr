@@ -2,4 +2,11 @@
 *anahtar*.json
 *answer*key*.json
 !ornek/ornek-anahtar-SAHTE.json
+# Öğrenci cevapları ve değerlendirme yedekleri kişisel veridir.
+cevaplar/
+cevap_*.json
+degerlendirme_*.json
+notlar_*.csv
+.firebase/
+.firebaserc
 .DS_Store

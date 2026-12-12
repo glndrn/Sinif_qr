@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f1ec">
+<meta name="robots" content="noindex">
+<title>Sınav değerlendir · Sınıf QR</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="ust">
+  <h1><span class="isaret"></span>Değerlendir</h1>
+  <a class="geri" href="index.html">← Menü</a>
+</header>
+
+<main class="genis" style="max-width:1100px">
+  <p class="kucuk soluk yazdirma">Dosyalar yalnızca bu cihazda okunur; hiçbir yere yüklenmez. Elle verdiğin puanlar bu tarayıcıda saklanır; "Değerlendirme yedeği" ile başka cihaza taşıyabilirsin.</p>
+
+  <div id="mesaj" class="bildirim" hidden></div>
+
+  <section class="panel yazdirma">
+    <h2>1 · Sınav (anahtar)</h2>
+    <div class="satir">
+      <label class="dosya-sec esnek">
+        <input type="file" id="anahtarDosya" accept=".json,application/json" aria-label="Sınav anahtar JSON dosyasını seç">
+        <span class="btn ana">Anahtar JSON'unu seç</span>
+      </label>
+      <select id="taslakSec" class="esnek" aria-label="Bu tarayıcıdaki sınavlardan seç"></select>
+    </div>
+    <p class="kucuk mono" id="sinavDurum" style="margin-top:10px">SINAV YÜKLENMEDİ</p>
+  </section>
+
+  <section class="panel yazdirma">
+    <h2>2 · Öğrenci cevapları</h2>
+    <label class="dosya-sec">
+      <input type="file" id="cevapDosya" multiple accept=".json,application/json" aria-label="Cevap JSON dosyalarını seç">
+      <span class="btn ana">Cevap JSON'larını seç (çoklu)</span>
+    </label>
+    <p class="kucuk soluk" style="margin-top:8px">Dosyaları sayfaya sürükleyip bırakabilirsin. Öğrenci metni kopyalayıp gönderdiyse aşağıya yapıştır:</p>
+    <textarea id="yapistir" class="yapistir" placeholder='{"tur":"sinav-cevap", …}'></textarea>
+    <div class="satir" style="margin-top:8px">
+      <button type="button" class="kucuk-btn esnek" id="yapistirBtn">Yapıştırılanı ekle</button>
+      <button type="button" class="kucuk-btn esnek" id="temizleBtn">Cevap listesini temizle</button>
+    </div>
+  </section>
+
+  <section class="panel" id="sonucPanel" hidden>
+    <h2 class="yazdirma">3 · Sonuçlar <span class="soluk" id="sonucOzet"></span></h2>
+    <div class="tablo-kap yazdirma"><table id="ogrenciTablo"></table></div>
+    <p class="kucuk soluk yazdirma" style="margin-top:6px">Satıra tıkla: cevapları gör, puanı değiştir, yazma/konuşma sorularını rubrikle puanla.</p>
+
+    <div id="detay" hidden style="margin-top:20px"></div>
+
+    <details class="yazdirma" style="margin-top:20px">
+      <summary class="mono kucuk"><b>SORU ANALİZİ</b></summary>
+      <div class="tablo-kap" style="margin-top:10px"><table id="soruTablo"></table></div>
+    </details>
+
+    <div class="satir yazdirma" style="margin-top:16px">
+      <button type="button" class="ana esnek" id="csvBtn">Not listesi CSV</button>
+      <button type="button" class="esnek" id="yedekBtn">Değerlendirme yedeği indir</button>
+      <label class="dosya-sec esnek">
+        <input type="file" id="yedekDosya" accept=".json,application/json" aria-label="Değerlendirme yedeği yükle">
+        <span class="btn">Yedeği geri yükle</span>
+      </label>
+    </div>
+  </section>
+</main>
+
+<script src="js/ortak.js"></script>
+<script src="js/sinav-ortak.js"></script>
+<script src="js/degerlendir.js"></script>
+</body>
+</html>

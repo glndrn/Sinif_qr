@@ -1,19 +1,53 @@
 # Sınıf QR
 
-Sınıfta grup konuşması ve kısa test için GitHub Pages'te çalışan proof of concept. Sade HTML/CSS/JS ile yazıldı: derleme adımı, sunucu, giriş ve veritabanı yok.
+Sınıfta grup konuşması, kısa test ve dil sınavları (Almanca, İngilizce) için GitHub Pages'te veya Firebase Hosting'de çalışan araçlar. Sade HTML/CSS/JS ile yazıldı: derleme adımı, sunucu, giriş ve veritabanı yok. Bütün veriler öğretmenin ve öğrencinin cihazında kalır.
 
 ## Sayfalar
 
 - **tahta.html**: Konu, grup sayısı ve süreyi seçersin. Her grup için etiketli bir QR kod, konuşma konusu ve geri sayım gösterir.
-- **ogrenci.html**: QR ile açılır (`?g=grup&k=konu&o=oturum`). Öğrenci adını yazar, grup görevini görür, testi çözer ve cevapları JSON olarak paylaşır ya da indirir. Cevaplar cihazda (localStorage) saklanır, sayfa yenilense de kaybolmaz.
-- **ogretmen.html**: Birden çok cevap JSON'unu ve cevap anahtarını cihazdan yüklersin. Puanlar, grup ve öğrenci tablolarını gösterir, CSV indirir. Dosyalar hiçbir yere gönderilmez.
+- **ogrenci.html**: QR ile açılır (`?g=grup&k=konu&o=oturum`). Öğrenci adını yazar, grup görevini görür, testi çözer ve cevapları JSON olarak paylaşır ya da indirir.
+- **ogretmen.html**: Grup testinin cevap JSON'larını ve cevap anahtarını yükler, puanlar, CSV indirir.
+- **olustur.html**: Sınav oluşturucu (aşağıda).
+- **degerlendir.html**: Sınav notlandırma (aşağıda).
 
-## İçerik
+## Sınav akışı
 
-Konular, grup görevleri ve sorular `data/icerik.json` dosyasında. GitHub'da dosyayı açıp kalem simgesiyle telefondan düzenleyebilirsin. Soru türleri: `secmeli` (seçenekli) ve `kisa` (yazılı).
+1. **Oluştur** (`olustur.html`): Başlık, dil, süre ve soruları gir. Taslaklar tarayıcıda otomatik kaydedilir.
+   Soru türleri:
+   - `secmeli` çoktan seçmeli (seçenekler karıştırılabilir)
+   - `dogruyanlis` doğru / yanlış (Richtig/Falsch, True/False)
+   - `bosluk` boşluk doldurma: `Ich [[komme|komm]] aus der Türkei.`
+   - `eslestirme` eşleştirme (isteğe bağlı çeldiricilerle)
+   - `kisa` kısa cevap (kabul listesiyle otomatik, liste boşsa elle)
+   - `uzun` yazma (kelime sınırı, rubrikle elle)
+   - `konusma` konuşma: hazırlık + konuşma süresi, mikrofonla ses kaydı, rubrikle elle
 
-## Cevap anahtarı
+   Her soruya resim veya ses (dinleme) eklenebilir. "Örnek: Almanca / İngilizce" düğmeleri hazır bir sınav açar.
+2. **Çıktılar**:
+   - **Öğrenci HTML** (`sinav_xxx.html`): Tek, bağımsız dosya. İçinde CSS, JS ve sorular var; **doğru cevaplar yok**. İnternetsiz de açılır; e-posta, Classroom veya WhatsApp ile gönderebilir, `sinavlar/` klasörüne koyup link/QR verebilirsin.
+   - **Anahtar JSON** (`sinav_xxx_anahtar.json`): Sınavın tam tanımı ve cevapları. Sende kalsın, repoya koyma (`.gitignore` engeller). Oluşturucuda "JSON'dan aç" ile yeniden düzenlenir.
+3. **Öğrenci**: Adını yazar, süre başlar, cevaplar her değişiklikte cihazda saklanır (sayfa yenilense de kaybolmaz). Bitirince `cevap_xxx_ad.json` dosyasını indirir/paylaşır ya da metni kopyalar. Başka sekmeye geçiş sayısı da dosyaya yazılır.
+4. **Değerlendir** (`degerlendir.html`): Anahtar JSON'u ve tüm cevap JSON'larını seç ya da sürükle-bırak (kopyalanan metin yapıştırılabilir). Seçmeli, D/Y, boşluk, eşleştirme ve kabul listeli kısa cevaplar otomatik puanlanır. Yazma ve konuşmayı rubrikle puanlar, ses kayıtlarını dinlersin; istediğin otomatik puanı da değiştirebilirsin. Not listesi CSV (Excel'de Türkçe açılır), soru analizi, öğrenci bazında yazdırma ve değerlendirme yedeği var.
 
-Gerçek anahtarı repoya koyma, kendi cihazında tut. Biçim için `ornek/ornek-anahtar-SAHTE.json` dosyasına bak; bu dosya gerçek cevapları içermez. Anahtarda yer almayan sorular (örneğin açık uçlu olanlar) puanlanmaz ama CSV'de görünür.
+Elle verilen puanlar tarayıcıda sınav kimliğiyle saklanır; başka cihaza "Değerlendirme yedeği" dosyasıyla taşınır.
+
+## Yayınlama
+
+### GitHub Pages
+Repo ayarlarında **Settings → Pages → Branch: main / root**. Adres: `https://KULLANICI.github.io/Sinif_qr/`.
+Öğretmen sayfaları (`olustur`, `degerlendir`, `ogretmen`) herkese açık bir adreste olsa da içlerinde gizli veri yoktur: anahtarlar ve cevaplar sadece senin cihazından yüklenir. Sayfalar arama motorlarına kapalıdır (`noindex`).
+
+### Firebase Hosting
+```
+npm install -g firebase-tools
+firebase login
+firebase use --add        # projeni seç
+firebase deploy --only hosting
+```
+`firebase.json` hazır: kök klasörü yayınlar, `*_anahtar.json`, öğrenci cevapları ve gizli dosyaları yüklemez.
+
+## İçerik (grup etkinliği)
+
+Konular, grup görevleri ve sorular `data/icerik.json` dosyasında. Soru türleri: `secmeli` ve `kisa`. Grup testinin anahtar biçimi için `ornek/ornek-anahtar-SAHTE.json` dosyasına bak.
 
 QR kütüphanesi: `vendor/qrcode.js` (qrcode-generator, Kazuhiko Arase, MIT lisansı).

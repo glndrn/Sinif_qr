@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f1ec">
+<meta name="robots" content="noindex">
+<title>Sınav oluştur · Sınıf QR</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="ust">
+  <h1><span class="isaret"></span>Sınav oluştur</h1>
+  <a class="geri" href="index.html">← Menü</a>
+</header>
+
+<main>
+  <p class="kucuk soluk">Taslaklar yalnızca bu tarayıcıda saklanır. Öğrenci HTML dosyasında doğru cevaplar <b>yoktur</b>; cevap anahtarı sadece "Anahtar JSON" dosyasındadır. O dosyayı repoya koyma.</p>
+
+  <div id="mesaj" class="bildirim" hidden></div>
+
+  <section class="panel">
+    <h2>Sınavlarım</h2>
+    <label class="alan"><span class="etiket">Açık sınav</span><select id="taslakSec"></select></label>
+    <div class="satir">
+      <button type="button" class="kucuk-btn esnek" id="yeniBtn">+ Yeni sınav</button>
+      <label class="dosya-sec esnek">
+        <input type="file" id="acDosya" accept=".json,application/json" aria-label="Anahtar JSON dosyasından sınav aç">
+        <span class="btn kucuk-btn">JSON'dan aç</span>
+      </label>
+      <button type="button" class="kucuk-btn esnek" id="ornekDe">Örnek: Almanca</button>
+      <button type="button" class="kucuk-btn esnek" id="ornekEn">Örnek: İngilizce</button>
+      <button type="button" class="kucuk-btn esnek" id="silBtn">Bu sınavı sil</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Ayarlar</h2>
+    <label class="alan"><span class="etiket">Başlık</span><input type="text" id="baslik" placeholder="Örn. 9A Almanca 1. Yazılı"></label>
+    <label class="alan"><span class="etiket">Öğrenciye açıklama</span><textarea id="aciklama" rows="2" placeholder="Yönergeler, kurallar…"></textarea></label>
+    <div class="ayar-izgara">
+      <label class="alan"><span class="etiket">Sınav dili</span>
+        <select id="dil"><option value="de">Almanca</option><option value="en">İngilizce</option><option value="tr">Türkçe</option></select></label>
+      <label class="alan"><span class="etiket">Öğrenci ekranı dili</span>
+        <select id="arayuz"><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="en">English</option></select></label>
+      <label class="alan"><span class="etiket">Süre (dk, 0 = sınırsız)</span><input type="number" id="sure" min="0" step="1"></label>
+    </div>
+    <div class="secim-izgara">
+      <label class="secim"><input type="checkbox" id="karistirSoru">Soruları karıştır</label>
+      <label class="secim"><input type="checkbox" id="karistirSecenek">Seçenekleri karıştır</label>
+      <label class="secim"><input type="checkbox" id="buyukKucuk">Büyük/küçük harf önemli (Almanca isimler)</label>
+      <label class="secim"><input type="checkbox" id="esnekYazim">Esnek yazım: ß=ss, ä=ae, ö=oe, ü=ue</label>
+      <label class="secim"><input type="checkbox" id="alanNo">Öğrenci numarası sor</label>
+      <label class="secim"><input type="checkbox" id="alanSinif">Sınıf/şube sor</label>
+    </div>
+    <details>
+      <summary class="mono kucuk">Puanlama rubrikleri (yazma ve konuşma)</summary>
+      <p class="yardim" style="margin-top:8px">Her satıra bir ölçüt: <code>Akıcılık : 4</code>. Değerlendirirken her ölçüte 0–max puan verirsin; soru puanına orantılanır.</p>
+      <div class="ayar-izgara">
+        <label class="alan"><span class="etiket">Konuşma rubriği</span><textarea id="rubrikKonusma" rows="5"></textarea></label>
+        <label class="alan"><span class="etiket">Yazma rubriği</span><textarea id="rubrikYazma" rows="5"></textarea></label>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>Sorular</h2>
+    <div id="soruListe"></div>
+    <span class="etiket" style="margin-top:12px">Soru ekle</span>
+    <div id="ekleDugmeleri" class="ekle-izgara"></div>
+  </section>
+
+  <details class="panel">
+    <summary>Yayınlanan sınav için QR</summary>
+    <p class="kucuk soluk">Öğrenci HTML'ini GitHub'da <code class="mono">sinavlar/</code> klasörüne veya Firebase'e yükledikten sonra adresini yaz; tahtaya yansıtacağın QR çıkar.</p>
+    <input type="url" id="qrAdres" placeholder="https://kullanici.github.io/Sinif_qr/sinavlar/almanca-1.html">
+    <div id="qrKutu" class="qr-kutu" hidden></div>
+  </details>
+</main>
+
+<div class="durum-cubugu">
+  <span id="toplamBilgi"></span>
+  <div class="satir">
+    <button type="button" id="onizleBtn">Önizle</button>
+    <button type="button" class="ana" id="htmlBtn">Öğrenci HTML indir</button>
+    <button type="button" id="anahtarBtn">Anahtar JSON indir</button>
+  </div>
+</div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/sinav-ortak.js"></script>
+<script src="js/sinav-motor.js"></script>
+<script src="js/olustur.js"></script>
+</body>
+</html>
