@@ -31,6 +31,18 @@ Sınıfta grup konuşması, kısa test ve dil sınavları (Almanca, İngilizce) 
 
 Elle verilen puanlar tarayıcıda sınav kimliğiyle saklanır; başka cihaza "Değerlendirme yedeği" dosyasıyla taşınır.
 
+## Otomatik gönderim (QR → sonuçlar öğretmene)
+
+Öğrenci sınavı bitirince cevaplar Google E-Tablona otomatik düşer; dosya indirme yedek olarak kalır.
+
+1. [script.new](https://script.new) ile yeni Apps Script projesi aç, `apps-script/Kod.gs` içeriğini yapıştır. `E_TABLO_ID` satırına cevapların yazılacağı E-Tablo'nun kimliğini yaz (adres çubuğundaki `/d/` ile `/edit` arası).
+2. `kurulum` işlevini çalıştır, izin ver. E-Tablo'da **Cevaplar** ve **Ayarlar** sayfaları oluşur; **Ayarlar → B1** öğretmen anahtarındır (öğrencilerle paylaşma).
+3. **Dağıt → Yeni dağıtım → Web uygulaması**, "Şu kullanıcı olarak çalıştır: Ben", "Erişimi olanlar: Herkes". Çıkan `…/exec` adresini kopyala.
+4. Oluşturucuda sınavın **Otomatik gönderim adresi** alanına bu adresi yaz, öğrenci HTML'ini indirip `sinavlar/` klasörüne koy, QR'ı paylaş.
+5. **Değerlendir** sayfasında anahtar JSON'u yükle, "Çevrimiçi cevaplar" bölümüne adresi ve öğretmen anahtarını gir, **Cevapları getir** (istersen 30 sn'de bir otomatik yenilenir).
+
+Ses kayıtları Drive'da "Sinif_qr ses kayitlari" klasörüne kaydedilir. `Kod.gs`'i değiştirirsen **Dağıtımları yönet → Düzenle → Yeni sürüm** ile yeniden yayınla; adres aynı kalır.
+
 ## Yayınlama
 
 ### GitHub Pages

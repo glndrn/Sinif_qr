@@ -186,6 +186,7 @@
       sure: Number(s.sure) || 0,
       karistirSoru: !!s.karistirSoru,
       karistirSecenek: !!s.karistirSecenek,
+      gonder: /^https:\/\/\S+$/.test(String(s.gonder || '').trim()) ? String(s.gonder).trim() : '',
       alanlar: { no: !!(s.alanlar && s.alanlar.no), sinif: !!(s.alanlar && s.alanlar.sinif) },
       sorular: (s.sorular || []).map(function (q) {
         var o = { id: q.id, tur: q.tur, metin: q.metin || '', puan: Number(q.puan) || 0 };

@@ -32,7 +32,21 @@
   </section>
 
   <section class="panel yazdirma">
-    <h2>2 · Öğrenci cevapları</h2>
+    <h2>2 · Çevrimiçi cevaplar</h2>
+    <p class="kucuk soluk">Sınavda otomatik gönderim açıksa öğrencilerin cevapları Google E-Tablona düşer; buradan çekersin. Adres ve anahtar bu tarayıcıda hatırlanır.</p>
+    <div class="ayar-izgara">
+      <label class="alan"><span class="etiket">Apps Script adresi</span><input type="url" id="bulutAdres" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false"></label>
+      <label class="alan"><span class="etiket">Öğretmen anahtarı</span><input type="text" id="bulutAnahtar" autocomplete="off" spellcheck="false" placeholder="E-Tablo → Ayarlar → B1"></label>
+    </div>
+    <div class="satir">
+      <button type="button" class="ana esnek" id="bulutBtn">Cevapları getir</button>
+      <label class="secim esnek"><input type="checkbox" id="bulutCanli">Her 30 saniyede yenile</label>
+    </div>
+    <p class="kucuk mono" id="bulutDurum" style="margin-top:8px"></p>
+  </section>
+
+  <section class="panel yazdirma">
+    <h2>3 · Dosyadan cevaplar</h2>
     <label class="dosya-sec">
       <input type="file" id="cevapDosya" multiple accept=".json,application/json" aria-label="Cevap JSON dosyalarını seç">
       <span class="btn ana">Cevap JSON'larını seç (çoklu)</span>
@@ -46,7 +60,7 @@
   </section>
 
   <section class="panel" id="sonucPanel" hidden>
-    <h2 class="yazdirma">3 · Sonuçlar <span class="soluk" id="sonucOzet"></span></h2>
+    <h2 class="yazdirma">4 · Sonuçlar <span class="soluk" id="sonucOzet"></span></h2>
     <div class="tablo-kap yazdirma"><table id="ogrenciTablo"></table></div>
     <p class="kucuk soluk yazdirma" style="margin-top:6px">Satıra tıkla: cevapları gör, puanı değiştir, yazma/konuşma sorularını rubrikle puanla.</p>
 

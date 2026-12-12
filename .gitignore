@@ -10,3 +10,4 @@ notlar_*.csv
 .firebase/
 .firebaserc
 .DS_Store
+.claude/

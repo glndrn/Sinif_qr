@@ -25,7 +25,10 @@ window.SinavMotor = function (SINAV) {
       dosyaBuyuk: 'Ses kaydı cihaz hafızasına sığmadı. Sınav bitince dosyayı mutlaka indir!',
       baskaKayit: 'Önce devam eden konuşmayı bitir.', hazirlikAtla: 'Hazırım',
       kayitYok: 'Bu soruda ses kaydı alınmıyor; öğretmenine canlı konuş.', dinle: 'Dinle',
-      jsYok: 'Bu sınav için JavaScript gerekli.'
+      jsYok: 'Bu sınav için JavaScript gerekli.',
+      gonderiliyor: 'Cevapların öğretmenine gönderiliyor…', gonderildi: 'Cevapların öğretmenine gönderildi.',
+      gonderilemedi: 'Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene ya da dosyayı indirip öğretmenine ver.',
+      tekrarDene: 'Tekrar gönder', yedekNotu: 'Cevapların bu cihazda da saklanıyor. Öğretmenin isterse dosyayı indirip verebilirsin.'
     },
     en: {
       basla: 'Start the exam', ad: 'Full name', no: 'Student number', sinif: 'Class', sure: 'Time', dk: 'min',
@@ -46,7 +49,10 @@ window.SinavMotor = function (SINAV) {
       dosyaBuyuk: 'The recording did not fit in device storage. Download your file when you finish!',
       baskaKayit: 'Finish the current speaking task first.', hazirlikAtla: 'I am ready',
       kayitYok: 'This task is not recorded; speak to your teacher live.', dinle: 'Listen',
-      jsYok: 'This exam needs JavaScript.'
+      jsYok: 'This exam needs JavaScript.',
+      gonderiliyor: 'Sending your answers to your teacher…', gonderildi: 'Your answers were sent to your teacher.',
+      gonderilemedi: 'Could not send. Check your internet connection and try again, or download the file and give it to your teacher.',
+      tekrarDene: 'Send again', yedekNotu: 'Your answers are also saved on this device. If your teacher asks, download the file.'
     },
     de: {
       basla: 'Prüfung starten', ad: 'Vor- und Nachname', no: 'Nummer', sinif: 'Klasse', sure: 'Zeit', dk: 'Min.',
@@ -67,7 +73,10 @@ window.SinavMotor = function (SINAV) {
       dosyaBuyuk: 'Die Aufnahme passt nicht in den Gerätespeicher. Lade am Ende unbedingt die Datei herunter!',
       baskaKayit: 'Beende zuerst die laufende Sprechaufgabe.', hazirlikAtla: 'Ich bin bereit',
       kayitYok: 'Diese Aufgabe wird nicht aufgenommen; sprich live mit deiner Lehrkraft.', dinle: 'Anhören',
-      jsYok: 'Für diese Prüfung wird JavaScript benötigt.'
+      jsYok: 'Für diese Prüfung wird JavaScript benötigt.',
+      gonderiliyor: 'Deine Antworten werden gesendet …', gonderildi: 'Deine Antworten wurden an deine Lehrkraft gesendet.',
+      gonderilemedi: 'Senden nicht möglich. Prüfe die Internetverbindung und versuch es noch einmal oder lade die Datei herunter.',
+      tekrarDene: 'Erneut senden', yedekNotu: 'Deine Antworten sind auch auf diesem Gerät gespeichert. Auf Wunsch kannst du die Datei herunterladen.'
     }
   };
   var L = METIN[SINAV.arayuz] || METIN.tr;
@@ -121,6 +130,7 @@ window.SinavMotor = function (SINAV) {
     '.bildirim.hata{border-left-color:var(--hata)}',
     '.alt{position:fixed;left:0;right:0;bottom:0;background:var(--yuzey);border-top:1px solid var(--cizgi);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:13px;z-index:5}',
     '[hidden]{display:none!important}',
+    '@media(max-width:480px){h1{font-size:15px}.zaman{font-size:20px}main{padding:12px 10px 120px}.soru,.panel{padding:12px}}',
     '@media print{.ust,.alt,button{display:none!important}main{padding:0}}'
   ].join('\n');
 
@@ -616,14 +626,18 @@ window.SinavMotor = function (SINAV) {
     main.textContent = '';
     var not = h('p', { class: 'mono kucuk' });
     var n = sorular.filter(cevapliMi).length;
+    var gonderDurum = h('div', { class: 'bildirim', hidden: true });
+    var tekrarBtn = h('button', { type: 'button', class: 'ana', text: L.tekrarDene, hidden: true, onclick: function () { gonder(); } });
     main.appendChild(h('section', { class: 'panel vurgu' }, [
       h('h2', { text: L.bitti }),
       durum.sureDoldu ? h('p', { text: L.sureDoldu }) : null,
       h('p', { class: 'mono kucuk', text: durum.ogrenci.ad + ' · ' + n + ' / ' + sorular.length + ' ' + L.cevaplandi }),
-      h('p', { text: L.teslimNotu }),
+      SINAV.gonder ? gonderDurum : null,
+      SINAV.gonder ? tekrarBtn : null,
+      h('p', { text: SINAV.gonder ? L.yedekNotu : L.teslimNotu }),
       depoUyari ? h('div', { class: 'bildirim hata', text: depoUyari }) : null,
       h('div', { class: 'satir' }, [
-        h('button', { type: 'button', class: 'ana', text: L.indir, onclick: indir }),
+        h('button', { type: 'button', class: SINAV.gonder ? '' : 'ana', text: L.indir, onclick: indir }),
         navigator.share ? h('button', { type: 'button', text: L.paylas, onclick: paylas }) : null,
         h('button', { type: 'button', text: L.kopyala, onclick: function () { kopyala(not); } })
       ]),
@@ -631,6 +645,38 @@ window.SinavMotor = function (SINAV) {
     ]));
     sorular.forEach(function (q, i) { main.appendChild(soruCiz(q, i + 1)); });
     ilerlemeCubuk.style.width = '100%';
+
+    // Otomatik gönderim: öğretmenin Apps Script adresine POST. text/plain → CORS ön isteği yok.
+    function gonder() {
+      gonderDurum.hidden = false;
+      gonderDurum.classList.remove('hata');
+      gonderDurum.textContent = L.gonderiliyor;
+      tekrarBtn.hidden = true;
+      fetch(SINAV.gonder, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(cevapNesnesi()),
+        redirect: 'follow'
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.ok) throw new Error(j && j.hata);
+        durum.gonderildi = new Date().toISOString();
+        kaydet();
+        goster();
+      }).catch(function () {
+        gonderDurum.classList.add('hata');
+        gonderDurum.textContent = L.gonderilemedi;
+        tekrarBtn.hidden = false;
+      });
+    }
+    function goster() {
+      var t = new Date(durum.gonderildi);
+      gonderDurum.hidden = false;
+      gonderDurum.classList.remove('hata');
+      gonderDurum.textContent = '✓ ' + L.gonderildi + ' (' + iki(t.getHours()) + ':' + iki(t.getMinutes()) + ')';
+    }
+    if (SINAV.gonder) {
+      if (durum.gonderildi) goster(); else gonder();
+    }
   }
 
   document.addEventListener('visibilitychange', function () {

@@ -19,6 +19,7 @@
     return {
       tur: 'sinav-tanimi', surum: 1, id: S.id('s'),
       baslik: '', aciklama: '', dil: 'de', arayuz: 'tr', sure: 40,
+      gonder: SQ.depo.oku('sinavlab:gonder:v1') || '',
       karistirSoru: false, karistirSecenek: true, buyukKucuk: false, esnekYazim: false,
       alanlar: { no: true, sinif: true },
       rubrik: JSON.parse(JSON.stringify(S.VARSAYILAN_RUBRIK)),
@@ -95,7 +96,7 @@
   }
 
   // ---------- ayarlar ----------
-  var ALANLAR = ['baslik', 'aciklama', 'dil', 'arayuz'];
+  var ALANLAR = ['baslik', 'aciklama', 'dil', 'arayuz', 'gonder'];
   var ONAYLAR = ['karistirSoru', 'karistirSecenek', 'buyukKucuk', 'esnekYazim'];
 
   function ayarlariDoldur() {
@@ -115,6 +116,11 @@
     $('dil').addEventListener('change', function () {
       // Almanca seçilince esnek yazım önerisi; arayüz dilini değiştirmez.
       if (sinav.dil === 'tr') { sinav.esnekYazim = false; $('esnekYazim').checked = false; }
+    });
+    $('gonder').addEventListener('change', function () {
+      var v = $('gonder').value.trim();
+      if (v && !/^https:\/\/script\.google(usercontent)?\.com\/\S+$/.test(v)) mesaj('Gönderim adresi bir Google Apps Script web uygulaması adresi gibi görünmüyor (https://script.google.com/macros/s/…/exec).', true);
+      if (v) SQ.depo.yaz('sinavlab:gonder:v1', v); // yeni sınavlar için hatırla
     });
     $('sure').addEventListener('input', function () { sinav.sure = Math.max(0, parseInt($('sure').value, 10) || 0); degisti(); });
     ONAYLAR.forEach(function (k) { $(k).addEventListener('change', function () { sinav[k] = $(k).checked; degisti(); }); });
@@ -360,7 +366,7 @@
 
   function ogrenciHtml(kopya) {
     var veri = JSON.stringify(kopya).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-    return '<!DOCTYPE html>\n<html lang="' + kacis(kopya.dil) + '">\n<head>\n<meta charset="utf-8">\n' +
+    return '<!DOCTYPE html>\n<html lang="' + kacis(kopya.arayuz) + '">\n<head>\n<meta charset="utf-8">\n' +
       '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
       '<meta name="robots" content="noindex">\n<title>' + kacis(kopya.baslik || 'Sınav') + '</title>\n</head>\n<body>\n' +
       '<noscript>Bu sınav için JavaScript gerekli. / This exam needs JavaScript. / Für diese Prüfung wird JavaScript benötigt.</noscript>\n' +

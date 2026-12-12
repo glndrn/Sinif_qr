@@ -456,6 +456,50 @@
     if (e.dataTransfer && e.dataTransfer.files.length) dosyalariIsle(e.dataTransfer.files);
   });
 
+  // ---------- çevrimiçi cevaplar (Google Apps Script) ----------
+  var BULUT_ANAHTARI = 'sinavlab:bulut:v1';
+  var bulut = SQ.depo.oku(BULUT_ANAHTARI) || {};
+  var canliZamanlayici = null;
+  var cekiliyor = false;
+  $('bulutAdres').value = bulut.adres || SQ.depo.oku('sinavlab:gonder:v1') || '';
+  $('bulutAnahtar').value = bulut.anahtar || '';
+
+  function bulutDurum(m, hataMi) {
+    var e = $('bulutDurum');
+    e.textContent = m;
+    e.style.color = hataMi ? '#b3261e' : '';
+  }
+
+  function bulutCek(sessiz) {
+    var adres = $('bulutAdres').value.trim();
+    var anahtar = $('bulutAnahtar').value.trim();
+    if (!/^https:\/\/\S+$/.test(adres) || !anahtar) { bulutDurum('Adres ve öğretmen anahtarı gerekli.', true); return; }
+    if (!sinav) { bulutDurum('Önce sınavın anahtar JSON dosyasını yükle.', true); return; }
+    if (cekiliyor) return;
+    cekiliyor = true;
+    SQ.depo.yaz(BULUT_ANAHTARI, { adres: adres, anahtar: anahtar });
+    bulutDurum('Getiriliyor…');
+    var url = adres + (adres.indexOf('?') < 0 ? '?' : '&') + 'anahtar=' + encodeURIComponent(anahtar) + '&sinav=' + encodeURIComponent(sinav.id) + '&ses=1';
+    fetch(url, { redirect: 'follow' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) throw new Error((j && j.hata) || 'Bilinmeyen hata');
+      var rapor = { eklendi: 0, tekrar: 0, hatali: [] };
+      var once = Object.keys(cevaplar).length;
+      (j.cevaplar || []).forEach(function (o) { nesneIsle(o, 'çevrimiçi', rapor); });
+      var yeni = Object.keys(cevaplar).length - once;
+      var t = new Date();
+      bulutDurum((j.cevaplar || []).length + ' gönderim · ' + yeni + ' yeni öğrenci · son: ' + SQ.ikiHane(t.getHours()) + ':' + SQ.ikiHane(t.getMinutes()) + ':' + SQ.ikiHane(t.getSeconds()));
+      if (!sessiz || yeni) ciz();
+    }).catch(function (e) {
+      bulutDurum('Getirilemedi: ' + e.message, true);
+    }).then(function () { cekiliyor = false; });
+  }
+
+  $('bulutBtn').addEventListener('click', function () { bulutCek(false); });
+  $('bulutCanli').addEventListener('change', function () {
+    clearInterval(canliZamanlayici);
+    if ($('bulutCanli').checked) { bulutCek(false); canliZamanlayici = setInterval(function () { bulutCek(true); }, 30000); }
+  });
+
   // Oluşturucunun bu tarayıcıdaki taslakları
   var taslaklar = SQ.depo.oku(S.TASLAK_ANAHTARI) || {};
   function taslakVarMi(id) { return !!taslaklar[id]; }
